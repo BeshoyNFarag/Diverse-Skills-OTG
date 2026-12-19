@@ -1,0 +1,71 @@
+Caching technologies – Learning path
+1. Caching fundamentals
+   
+   Learn:
+   - Cache-aside pattern
+   - Cache hit vs. cache miss
+   - TTL (Time To Live)
+   - Cache invalidation
+   - Cache keys
+   Start here
+2. Node.js in-memory caching
+   
+   Technology: lru-cache
+   
+   Learn:
+   - In-memory caching
+   - LRU eviction
+   - Expiration
+   - Cache size limits
+   - Lambda-local caching
+3. Cryptographic hashing
+   
+   Technology: Node.js crypto
+   
+   Learn:
+   - SHA-256
+   - Hash generation
+   - Deterministic cache keys
+   - Combining multiple request parameters into a cache key
+4. AWS DynamoDB caching
+   
+   Technology: Amazon DynamoDB + DynamoDB TTL
+   
+   Learn:
+   - GetItem and PutItem
+   - DynamoDB Document Client
+   - Partition keys
+   - TTL configuration
+   - Expiration validation
+   - IAM permissions
+5. AWS Lambda cache integration
+   
+   Learn:
+   - Integrating the cache into Lambda
+   - Reusing SDK clients
+   - Cache failure handling
+   - Lambda concurrency
+   - Avoiding cache stampedes
+6. AI caching
+   
+   Technology: Amazon Bedrock Prompt Caching
+   
+   Learn:
+   - Prompt caching
+   - Cache checkpoints
+   - Repeated prompt prefixes
+   - Token savings and inference latency
+   - Model-specific caching support
+7. Distributed caching
+   
+   Technologies:
+   - Redis OSS
+   - Valkey
+   - Amazon ElastiCache
+   Learn:
+   - Redis data structures
+   - Key expiration
+   - Connection management
+   - Distributed caching
+   - Cache invalidation
+   - Redis/Valkey integration with Lambda

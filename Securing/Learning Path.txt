@@ -1,0 +1,65 @@
+Phase 5 – Node.js backend security
+This is where you apply security directly in your code.
+
+Learn:
+1. Input validation – Use zod or joi.
+2. Output validation – Avoid returning sensitive fields.
+3. SQL/NoSQL injection prevention – Use safe, parameterized database operations.
+4. XSS and injection concepts – Understand how malicious input can affect applications.
+5. Secure error handling – Don't expose stack traces or internal details.
+6. Rate limiting – Prevent excessive requests.
+7. Dependency security – Identify vulnerable npm packages.
+8. File upload security – Validate file types, sizes and content.
+
+Phase 7 – AI and RAG security
+Especially important for your application
+This is the security area that differentiates your project from an ordinary backend.
+
+Learn:
+1. Prompt injection – Malicious instructions embedded in user prompts or documents.
+2. RAG data leakage – Users retrieving documents they aren't authorized to see.
+3. Document access control – Enforcing user and tenant permissions during retrieval.
+4. Sensitive information exposure – Preventing private information from appearing in AI outputs.
+5. Model output validation – Never blindly trust the generated response.
+6. AI guardrails – Applying safety and privacy restrictions to model interactions.
+7. Knowledge base permissions – Controlling which data Bedrock can retrieve.
+Technologies:
+
+
+Amazon Bedrock Guardrails
+
+Prompt attack filtering, sensitive information filtering and content controls.
+Documentation
+
+
+
+Bedrock Knowledge Bases
+
+Knowledge base IAM permissions, retrieval access control and document-level ACLs.
+Permissions documentation
+
+
+Your practical tasks:
+- Make sure users can retrieve only documents they are authorized to access.
+- Apply tenant and document permission filters before passing retrieved context to Bedrock.
+- Treat uploaded documents as untrusted input.
+- Test prompt injection attempts.
+- Configure Bedrock Guardrails for relevant prompt attacks and sensitive information.
+- Never expose system prompts, internal configuration or other tenants' documents.
+- Validate any model-generated tool calls or actions on the backend.
+One crucial point: Bedrock Guardrails are not an authorization system. They can help detect prompt attacks and sensitive information, but they do not replace backend permission checks. 
+Amazon Bedrock+2
+
+
+For your RAG architecture, I'd prioritize tenant isolation and document access control even before experimenting with advanced AI guardrails.
+Phase 8 – Monitoring and security auditing
+Learn:
+Technology	What to learn
+Amazon CloudWatch	Logs, alarms, security-related metrics
+AWS CloudTrail	Who accessed or changed AWS resources
+AWS GuardDuty	Threat detection
+AWS Security Hub CSPM	AWS security posture and misconfigurations
+AWS IAM Access Analyzer	Unintended access and overly broad permissions
+
+
+Implement Monitoring an Logging mechanisms
