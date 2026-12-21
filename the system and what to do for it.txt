@@ -1,0 +1,250 @@
+What you're looking for is a mapping between ISO/IEC 25010 quality attributes and backend engineering technologies, architectural patterns, and implementation techniques.
+
+You're absolutely right about the distinction: ISO 25010 tells you what quality the software should have, but it doesn't prescribe how to achieve that quality.
+
+For example:
+- Performance efficiency is the quality attribute.
+- Response time under 200 ms is a measurable non-functional requirement.
+- Redis caching, database indexing, asynchronous processing, and connection pooling are implementation techniques.
+The goal is to create a practical mapping:
+
+ISO 25010 quality → Backend requirement → Technology/pattern → Implementation.
+
+One important principle: a technology does not automatically guarantee a quality attribute. For example, adding Redis doesn't necessarily improve performance if the actual bottleneck is an inefficient database query.
+1. First, which version of ISO 25010?
+There is an important version difference:
+- ISO/IEC 25010:2011: 8 product quality characteristics.
+- ISO/IEC 25010:2023: 9 product quality characteristics.
+The 2023 edition is the newer version. It replaces usability with interaction capability, combines some concepts differently, and introduces flexibility and safety as distinct characteristics. Product quality model+2
+
+
+I'll use the 2023 edition below. I'll focus on backend implementation, including infrastructure and architecture where necessary. Some qualities, such as interaction capability, also require frontend work.
+2. ISO 25010 → backend technologies and implementation techniques
+1. Functional suitability
+Does the backend provide the correct functionality and produce correct results?
+Subcharacteristic	Backend technologies / techniques
+Functional completeness	Domain-driven design (DDD), modular architecture, feature coverage, API endpoint design
+Functional correctness	Bean Validation, Jakarta Validation, database constraints, business rule validation, automated tests
+Functional appropriateness	Efficient business workflows, optimized queries, stored procedures where appropriate, domain services
+Useful technologies:
+- Spring Boot / ASP.NET Core / NestJS
+- Hibernate Validator
+- JUnit / TestNG / xUnit
+- PostgreSQL constraints
+- OpenAPI for API contracts
+Example: If a banking application transfers money, the backend must ensure that the balance, transaction amount and resulting account balances are correct.
+2. Performance efficiency
+Does the backend respond quickly and use resources efficiently?
+Subcharacteristic	Backend technologies / techniques
+Time behaviour	Redis caching, database indexing, asynchronous processing, connection pooling, query optimization
+Resource utilization	Thread pools, memory management, efficient algorithms, connection pooling, resource limits
+Capacity	Horizontal scaling, load balancing, Kubernetes HPA, database replication, load testing
+Useful technologies:
+- Redis / Memcached — caching
+- RabbitMQ / Apache Kafka — asynchronous processing
+- Nginx — reverse proxy and load balancing
+- HikariCP — database connection pooling
+- Kubernetes HPA — automatic scaling
+- JMeter / k6 / Gatling — performance testing
+- Prometheus — resource monitoring
+Example: A product API must respond within 200 ms at 1,000 concurrent users.
+
+Possible implementation:
+1. Redis for frequently requested products.
+2. PostgreSQL indexes for search queries.
+3. HikariCP for database connections.
+4. Horizontal scaling for increased traffic.
+5. k6 to verify the response-time requirement under load.
+3. Compatibility
+Can the backend coexist and exchange information with other systems?
+Subcharacteristic	Backend technologies / techniques
+Co-existence	Containerization, resource isolation, Kubernetes, separate service deployments
+Interoperability	REST APIs, GraphQL, gRPC, message brokers, standard data formats
+Useful technologies:
+- Docker
+- Kubernetes
+- REST / OpenAPI
+- gRPC / Protocol Buffers
+- Apache Kafka / RabbitMQ
+- JSON / XML
+- OAuth 2.0 for delegated API access
+Example: Your application needs to communicate with a payment gateway, an ERP system and an external identity provider.
+
+You implement REST APIs, standard authentication protocols and message-based integration.
+4. Interaction capability
+Can users interact with the product effectively and without unnecessary difficulty?
+
+This is primarily a user-interface quality, but the backend has an important supporting role.
+Subcharacteristic	Backend technologies / techniques
+Appropriateness recognizability	OpenAPI, Swagger, clear API contracts and documentation
+Learnability	Consistent API conventions, predictable response structures, API documentation
+Operability	Pagination, filtering, sorting, configurable workflows, API versioning
+User error protection	Server-side validation, idempotency keys, confirmation workflows
+User engagement	Real-time notifications, WebSockets, Server-Sent Events
+Inclusivity	Consistent API errors and support for accessibility-related client requirements
+User assistance	Help endpoints, contextual error messages, API documentation
+Useful technologies:
+- Swagger / OpenAPI
+- Spring Validation
+- RFC 7807 Problem Details
+- WebSockets
+- Server-Sent Events
+Example: If a user submits an invalid registration form, the backend returns structured validation errors that clearly identify the invalid fields.
+5. Reliability
+Can the backend continue operating correctly over time and recover from failures?
+Subcharacteristic	Backend technologies / techniques
+Faultlessness	Automated testing, static analysis, database constraints, defensive programming
+Availability	Load balancing, health checks, redundancy, failover, multiple instances
+Fault tolerance	Circuit breakers, retries, bulkheads, graceful degradation
+Recoverability	Database backups, point-in-time recovery, transaction logs, disaster recovery
+Useful technologies:
+- Resilience4j — circuit breakers and retries
+- Kubernetes — health checks and container restarts
+- PostgreSQL replication
+- Redis Sentinel / Cluster
+- Prometheus and Grafana
+- Automated database backups
+- Testcontainers for integration testing
+Example: If an external payment provider becomes unavailable, your backend should not crash. It should handle the failure, prevent uncontrolled retries and communicate an appropriate result.
+6. Security
+Does the backend protect information, resources and operations against unauthorized access and attacks?
+Subcharacteristic	Backend technologies / techniques
+Confidentiality	Encryption at rest, TLS, access control, secrets management
+Integrity	Digital signatures, hashing, database constraints, transaction management
+Non-repudiation	Digital signatures, immutable audit logs, timestamping
+Accountability	Audit trails, centralized logging, identity-based activity tracking
+Authenticity	OAuth 2.0, OpenID Connect, JWT, MFA, mutual TLS
+Resistance	Rate limiting, WAF, input validation, secure coding, penetration testing
+Useful technologies:
+- Spring Security / ASP.NET Identity
+- Keycloak
+- OAuth 2.0 / OpenID Connect
+- HashiCorp Vault
+- AWS KMS / Azure Key Vault
+- Argon2id / bcrypt for password hashing
+- OWASP Dependency-Check
+- ModSecurity / cloud WAF
+- ELK / OpenSearch for audit logging
+Example: Only an authenticated user with the appropriate authorization can access a particular account. Sensitive data is encrypted, and all important operations are auditable.
+7. Maintainability
+How easily can developers understand, modify, test and extend the backend?
+Subcharacteristic	Backend technologies / techniques
+Modularity	Modular monolith, microservices, DDD, layered architecture
+Reusability	Shared libraries, reusable components, design patterns
+Analysability	Structured logging, distributed tracing, metrics, static analysis
+Modifiability	Dependency injection, interfaces, clean architecture, feature flags
+Testability	Unit testing, integration testing, mocks, test containers
+Useful technologies:
+- SonarQube — code quality analysis
+- JUnit / Mockito
+- Testcontainers
+- OpenTelemetry
+- Jaeger
+- SLF4J / Logback
+- Maven / Gradle
+- ArchUnit — architecture tests
+Example: You want to change your payment provider. If your application uses an abstraction such as PaymentProvider, you can implement a new provider without rewriting the entire business logic.
+8. Flexibility
+Can the backend adapt to changes in requirements, environment, deployment and operational needs?
+Subcharacteristic	Backend technologies / techniques
+Adaptability	Configuration-driven systems, environment variables, abstraction layers
+Scalability	Horizontal scaling, Kubernetes, stateless services, distributed systems
+Installability	Docker, Helm, Terraform, automated deployment pipelines
+Replaceability	Standard interfaces, modular architecture, database migration tools
+Useful technologies:
+- Docker
+- Kubernetes
+- Terraform
+- Helm
+- GitHub Actions / GitLab CI
+- Flyway / Liquibase
+- Spring Cloud Config
+- Feature flags
+Example: Your application must support deployment on AWS today and Azure in the future. Containerization, infrastructure as code and minimal cloud-specific coupling can help.
+9. Safety
+Does the backend prevent unacceptable risks and maintain safe operation?
+
+This is particularly relevant to healthcare, industrial systems, financial systems and systems that control physical processes.
+Subcharacteristic	Backend technologies / techniques
+Operational constraint	Business invariants, validation rules, resource limits, access restrictions
+Risk identification	Monitoring, anomaly detection, audit logs, risk analysis
+Fail-safe	Fail-safe defaults, circuit breakers, safe fallback states
+Hazard warning	Alerting, notification systems, threshold monitoring
+Safe integration	Contract testing, sandbox environments, integration validation
+Useful technologies:
+- Prometheus / Grafana / Alertmanager
+- OpenTelemetry
+- Resilience4j
+- OPA (Open Policy Agent)
+- Kafka for event-driven monitoring
+- Automated safety and integration tests
+Example: In a medical system, a backend should reject an operation that violates a safety constraint rather than simply executing it because the API request is technically valid.
+3. The most useful backend technology mapping at a glance
+This is the condensed reference I would use when designing a backend architecture.
+ISO 25010 quality	Main technologies / techniques
+Functional suitability	Validation, DDD, business rules, automated tests
+Performance efficiency	Redis, indexing, connection pooling, Kafka, load balancing
+Compatibility	REST, gRPC, Kafka, Docker, standard protocols
+Interaction capability	OpenAPI, validation, structured errors, WebSockets
+Reliability	Circuit breakers, retries, backups, replication, health checks
+Security	Spring Security, Keycloak, Vault, TLS, WAF, RBAC
+Maintainability	Clean Architecture, DDD, SonarQube, JUnit, OpenTelemetry
+Flexibility	Docker, Kubernetes, Terraform, Helm, feature flags
+Safety	Fail-safe mechanisms, OPA, monitoring, validation, alerting
+4. How to translate a quality attribute into an actual technical requirement
+This is the most important part of the exercise.
+
+You shouldn't write:
+The application shall use Redis to improve performance.
+
+Instead, write:
+Level	Example
+Quality attribute	Performance efficiency
+Subcharacteristic	Time behaviour
+Non-functional requirement	95% of product retrieval requests shall complete within 200 ms under 1,000 concurrent users.
+Technical solution	Redis caching, database indexing, connection pooling
+Verification	Load testing using k6
+Another example:
+Level	Example
+Quality attribute	Reliability
+Subcharacteristic	Recoverability
+Non-functional requirement	The application shall recover from a database failure without losing committed transactions.
+Technical solution	Database replication, transaction logs, automated failover
+Verification	Database failure and recovery testing
+And one for security:
+Level	Example
+Quality attribute	Security
+Subcharacteristic	Confidentiality
+Non-functional requirement	Sensitive information shall only be accessible to authorized users.
+Technical solution	RBAC, Spring Security, TLS, encryption at rest
+Verification	Authorization and security testing
+5. Important: Don't implement every technology just because ISO mentions a quality
+There are three different things:
+1. Quality attribute: What you want to achieve.
+2. Technical requirement: What measurable condition the system must satisfy.
+3. Implementation technique: How you achieve that condition.
+For example, performance doesn't automatically mean Redis. Depending on the bottleneck, the solution could be:
+- Slow SQL query → indexing and query optimization.
+- Repeated database reads → caching.
+- Long-running operation → asynchronous processing.
+- Too many database connections → connection pooling.
+- Too many incoming requests → horizontal scaling and load balancing.
+- Excessive memory consumption → profiling and memory optimization.
+The technology should follow the identified problem, not the other way around.
+6. My recommendation for your architecture documentation
+I would create a technical reference with these columns:
+Column	Purpose
+ISO characteristic	E.g. Performance efficiency
+Subcharacteristic	E.g. Time behaviour
+Backend concern	E.g. API response time
+Available technologies	E.g. Redis, indexing, pooling
+Recommended patterns	E.g. Cache-aside
+When to use	The problem that justifies the technology
+How to measure	E.g. p95 response time
+Example NFR	A measurable acceptance criterion
+This would become a reusable Backend Non-Functional Requirements and Technology Mapping for your projects.
+
+One final distinction: the ISO model is a quality classification, not a mandatory technology checklist. The standard provides the reference for defining and evaluating quality; the engineering decisions are yours. Product quality model+1
+
+
+I can also turn this into a comprehensive engineering reference covering every ISO 25010:2023 subcharacteristic, with multiple backend technologies, design patterns, when to use each, and concrete NFR examples.
